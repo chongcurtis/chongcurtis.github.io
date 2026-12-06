@@ -260,11 +260,14 @@ export default function SemSketch() {
                 focus on different aspects of the image. So by concatenating the embeddings from
                 multiple embedders, the downstream classifier has multiple different semantic
                 representations to focus on. SemSketch uses an ensemble of embedders trained in
-                different manners: DINO, SAM, and diffusion model features (DiFT).
+                different manners: <ExternalLink href="https://arxiv.org/abs/2508.10104">DINO</ExternalLink>
+                , <ExternalLink href="https://arxiv.org/abs/2511.16719">SAM</ExternalLink>, and
+                diffusion model features (
+                <ExternalLink href="https://arxiv.org/abs/2306.03881">DiFT</ExternalLink>).
             </p>
             <p className="fade-in-on-scroll mt-6">
-                This idea is not new. The Vulture paper improved performance by adding DINO features
-                on top of classically-derived pixel features.
+                This idea is not new. The Vulture paper improved performance by concatenating DINO features
+                with classically-derived pixel features.
             </p>
 
             <p className="fade-in-on-scroll mt-10 text-xl font-bold">
@@ -276,7 +279,9 @@ export default function SemSketch() {
                 <ExternalLink href="https://arxiv.org/pdf/2508.21038">
                     a limit to how much information a pre-defined embedding can store
                 </ExternalLink>
-                , cross-encoders (invented by the information retrieval community) circumvent this
+                ,{" "}
+                <ExternalLink href="https://arxiv.org/abs/1901.04085">cross-encoders</ExternalLink>{" "}
+                circumvent this
                 problem by creating embeddings with the query in mind. As a result, the embeddings
                 are stronger since we know what task they will be used for.
             </p>

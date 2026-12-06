@@ -67,14 +67,16 @@
       <use xlink:href="#scribble-classes" transform="translate(462.5 151) scale(.916 .919)"/>
 
       <text x="170" y="414">Masked embeddings</text>
-      <rect x="59" y="452" width="222" height="211.3" fill="#fff" stroke="#555" stroke-width="3.8"/>
-      <use xlink:href="#masked-scribbles" x="59" y="452"/>
+      <rect x="88" y="479" width="206" height="200" fill="#e4e4e4" stroke="#555" stroke-width="2"/>
+      <rect x="66" y="464" width="206" height="200" fill="#f2f2f2" stroke="#555" stroke-width="2"/>
+      <rect x="46" y="452" width="206" height="200" fill="#fff" stroke="#555" stroke-width="3.8"/>
+      <use xlink:href="#masked-scribbles" transform="translate(46 452) scale(.928 .946)"/>
 
       <text class="muted" x="566" y="414">Scribble classes</text>
       <rect x="453.5" y="452" width="225" height="211.3" fill="#fff" stroke="#555" stroke-width="3.8"/>
       <use xlink:href="#scribble-classes" transform="translate(453.5 452)"/>
 
-      <text class="muted" x="367" y="544" font-size="24">Select pixels</text>
+      <text class="muted" x="377" y="544" font-size="24">Select pixels</text>
     </g>
 
     <g class="connector">
@@ -82,12 +84,12 @@
       <path d="M170 422V450" marker-end="url(#row-arrow)"/>
       <path class="dashed" d="M566 345V388"/>
       <path class="dashed" d="M566 422V450" marker-end="url(#row-arrow-muted)"/>
-      <path class="dashed" d="M453.5 558H283" marker-end="url(#row-arrow-muted)"/>
-      <path d="M170 665V752" marker-end="url(#row-arrow)"/>
+      <path class="dashed" d="M453.5 558H296" marker-end="url(#row-arrow-muted)"/>
+      <path d="M170 681V752" marker-end="url(#row-arrow)"/>
       <path class="dashed" d="M566 665V752" marker-end="url(#row-arrow-muted)"/>
     </g>
-    <text x="194" y="698">Input features</text>
-    <text class="muted" x="586" y="698">Targets</text>
+    <text x="194" y="716">Input features</text>
+    <text class="muted" x="586" y="716">Targets</text>
 
     <rect x="59" y="754" width="619.5" height="108" rx="20" fill="#f8d2af" stroke="#ac7c00" stroke-width="5"/>
     <g text-anchor="middle">
