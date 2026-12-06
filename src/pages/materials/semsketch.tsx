@@ -222,8 +222,8 @@ export default function SemSketch() {
 
             <p className="fade-in-on-scroll mt-10 text-2xl">How do we train the classifier?</p>
             <p className="fade-in-on-scroll mt-6">
-                Our classifier learns how to map a pixel’s embedding to the class of the stroke. So
-                if the user annotated 200 pixels as class A, 100 pixels as class B, and 100 pixels as class C, then our
+                Our classifier learns how to map a pixel’s embedding to the user annotated label. Only pixels with a user annotation are used for training. So
+                if the user annotated 300 pixels as class A, and 100 pixels as class B, then our
                 classifier will train on 400 labels.
             </p>
             <div className="fade-in-on-scroll mt-8 flex justify-center">
@@ -291,6 +291,29 @@ export default function SemSketch() {
                 example, the optimal embedding to identify the pores is different from the one for
                 oxidation layers.
             </p>
+            <figure className="fade-in-on-scroll mt-8 flex flex-col items-center">
+                <div className="grid w-full max-w-3xl grid-cols-3 gap-4">
+                    <img
+                        src={`${SCRIBBLE_DIR}/suitable_embedding/original.png`}
+                        alt="Original micrograph"
+                        className="w-full rounded"
+                    />
+                    <img
+                        src={`${SCRIBBLE_DIR}/suitable_embedding/pores.png`}
+                        alt="Segmentation highlighting the pores"
+                        className="w-full rounded"
+                    />
+                    <img
+                        src={`${SCRIBBLE_DIR}/suitable_embedding/oxide_layers.png`}
+                        alt="Segmentation highlighting the oxide layers"
+                        className="w-full rounded"
+                    />
+                </div>
+                <figcaption className="mt-2 max-w-3xl text-center text-sm text-gray-500">
+                    Left: the original micrograph. Middle: segmenting the pores (blue). Right:
+                    segmenting the oxide layers (red, green, and blue bands).
+                </figcaption>
+            </figure>
             <p className="fade-in-on-scroll mt-6">
                 To enhance the embedding, SemSketch uses OpenAI image generation models to condition
                 the output image on the user’s strokes. The idea is that features of an image in the
