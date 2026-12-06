@@ -25,7 +25,7 @@ function MediaPlaceholder({ label }: { label: string }) {
     );
 }
 
-const END_TO_END_METRICS = ["mIoU", "Dice", "Boundary IoU", "Island ratio"];
+const END_TO_END_METRICS = ["mIoU ↑", "Dice ↑", "Boundary IoU ↑", "Island ratio ↓"];
 const END_TO_END_RESULTS = [
     {
         tool: "SemSketch + ImgGen 2.5 priors",
@@ -81,7 +81,8 @@ function EndToEndResultsTable() {
             </table>
             <p className="mt-2 text-sm text-gray-500">
                 Mean ± 95% Student t interval over 23 human annotations, split roughly evenly
-                among 3 annotators.
+                among 3 annotators. Island ratio is the number of connected components in the
+                predicted mask relative to the number in the target mask (closer to 1 is better).
             </p>
         </div>
     );
@@ -181,6 +182,13 @@ export default function SemSketch() {
     return (
         <div className="text-md px-3">
             <p className="fade-in-on-scroll mt-20 text-center text-2xl">SemSketch</p>
+            <p className="fade-in-on-scroll mt-2 text-center text-lg">
+                Semantic Priors for Interactive Micrograph Segmentation
+            </p>
+            <p className="fade-in-on-scroll mt-4 text-center text-sm text-gray-500">
+                Curtis Chong, Hasan Amin, Keithen Orson, Nihal Dhamani, Charlie Meisel, Yuval
+                Krimer, Michael Pavel, Delia McGrath
+            </p>
             <p className="fade-in-on-scroll mt-10">
                 In alloys, microstructural features can indicate material properties. For example:
             </p>
@@ -198,7 +206,13 @@ export default function SemSketch() {
                 single 256x256 patch took me 20 minutes! Ideally, we manually segment a bit, and
                 have computers segment the rest.
             </p>
-            <MediaPlaceholder label="SemSketch gif" />
+            <div className="fade-in-on-scroll mt-8 flex justify-center">
+                <img
+                    src={`${SCRIBBLE_DIR}/semsketch.gif`}
+                    alt="SemSketch segmenting a micrograph from user scribbles"
+                    className="w-full max-w-2xl rounded"
+                />
+            </div>
             <p className="fade-in-on-scroll mt-10">
                 This is called interactive segmentation. Most of this work for microscopy was
                 pioneered by Trainable Weka Segmentation.
@@ -363,8 +377,11 @@ export default function SemSketch() {
                 because it reduces your iteration cycle and makes correcting errors in masks much
                 simpler - so you have better masks at the end of the day.
             </p>
-            {/* TODO: finish this thought */}
-            <p className="fade-in-on-scroll mt-10">Aside from that, it’s cool to see how</p>
+            <p className="fade-in-on-scroll mt-10">
+                Overall, I make SemSketch because automating characterization is quite important.
+                It gives us more quantifiable metrics from population statistics only visible at
+                automated-lab scale. It’s the future of science!
+            </p>
             <p className="fade-in-on-scroll mt-10">- Curtis</p>
 
             <h3 className="fade-in-on-scroll mt-20 text-2xl">Appendix</h3>
