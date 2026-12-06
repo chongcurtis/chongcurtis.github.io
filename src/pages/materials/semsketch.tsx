@@ -18,8 +18,8 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
 const AUTHORS: { name: string; linkedin?: string }[] = [
     { name: "Curtis Chong", linkedin: "https://www.linkedin.com/in/chongcurtis" },
     { name: "Hasan Amin", linkedin: "https://www.linkedin.com/in/hnaa" },
-    { name: "Keithen Orson" },
-    { name: "Nihal Dhamani" },
+    { name: "Keithen Orson" , linkedin: "https://www.linkedin.com/in/keithen-orson" },
+    { name: "Nihal Dhamani", linkedin: "https://www.linkedin.com/in/nihaldhamani" },
     { name: "Charlie Meisel", linkedin: "https://www.linkedin.com/in/charlie-meisel" },
     { name: "Yuval Krimer", linkedin: "https://www.linkedin.com/in/yuval-krimer" },
     {
@@ -313,7 +313,7 @@ export default function SemSketch() {
                     Grain sizes: Yield strength rises as grain size falls (Hall–Petch relation).
                 </li>
                 <li className="fade-in-on-scroll">
-                    Porosity: More or larger pores lower strength, ductility and fatigue life.
+                    Porosity: More/larger pores lower strength, ductility and fatigue life.
                 </li>
             </ul>
             <p className="fade-in-on-scroll mt-10">
