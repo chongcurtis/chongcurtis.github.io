@@ -25,6 +25,68 @@ function MediaPlaceholder({ label }: { label: string }) {
     );
 }
 
+const END_TO_END_METRICS = ["mIoU", "Dice", "Boundary IoU", "Island ratio"];
+const END_TO_END_RESULTS = [
+    {
+        tool: "SemSketch + ImgGen 2.5 priors",
+        isBest: true,
+        values: ["0.804 ± 0.027", "0.880 ± 0.019", "0.556 ± 0.052", "1.86 ± 0.83"],
+    },
+    {
+        tool: "SemSketch, no priors",
+        values: ["0.770 ± 0.032", "0.855 ± 0.025", "0.491 ± 0.049", "3.37 ± 1.21"],
+    },
+    {
+        tool: "Vulture",
+        values: ["0.623 ± 0.042", "0.747 ± 0.036", "0.309 ± 0.043", "14.44 ± 3.47"],
+    },
+    {
+        tool: "Convpaint",
+        values: ["0.591 ± 0.046", "0.720 ± 0.040", "0.297 ± 0.033", "90.96 ± 26.65"],
+    },
+];
+
+function EndToEndResultsTable() {
+    return (
+        <div className="fade-in-on-scroll mt-6 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+                <thead>
+                    <tr className="border-b-2 border-gray-300">
+                        <th className="py-2 pr-4">Tool</th>
+                        {END_TO_END_METRICS.map((metric) => (
+                            <th key={metric} className="whitespace-nowrap py-2 pr-4">
+                                {metric}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {END_TO_END_RESULTS.map(({ tool, isBest, values }) => (
+                        <tr
+                            key={tool}
+                            className={`border-b border-gray-200 ${isBest ? "font-bold" : ""}`}
+                        >
+                            <td className="py-2 pr-4">{tool}</td>
+                            {values.map((value, i) => (
+                                <td
+                                    key={END_TO_END_METRICS[i]}
+                                    className="whitespace-nowrap py-2 pr-4"
+                                >
+                                    {value}
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+            <p className="mt-2 text-sm text-gray-500">
+                Mean ± 95% Student t interval over 23 human annotations, split roughly evenly
+                among 3 annotators.
+            </p>
+        </div>
+    );
+}
+
 const MAX_SCRIBBLE_PCT = 5;
 const SCRIBBLE_DIR = "/materials/semsketch";
 const AUTOPLAY_INTERVAL_MS = 1200;
@@ -63,7 +125,11 @@ function ScribblePctSlider() {
         <div className="fade-in-on-scroll mt-8 flex flex-col items-center">
             <div className="grid w-full max-w-2xl grid-cols-2 gap-4">
                 <figure className="flex flex-col items-center">
-                    <img src={random} alt={`Random scribbles, ${pct}% per class`} className="w-full rounded" />
+                    <img
+                        src={random}
+                        alt={`Random scribbles, ${pct}% per class`}
+                        className="w-full rounded"
+                    />
                     <figcaption className="mt-2 text-sm text-gray-500">Random scribbles</figcaption>
                 </figure>
                 <figure className="flex flex-col items-center">
@@ -72,7 +138,9 @@ function ScribblePctSlider() {
                         alt={`Realistic scribbles, ${pct}% per class`}
                         className="w-full rounded"
                     />
-                    <figcaption className="mt-2 text-sm text-gray-500">Realistic scribbles</figcaption>
+                    <figcaption className="mt-2 text-sm text-gray-500">
+                        Realistic scribbles
+                    </figcaption>
                 </figure>
             </div>
             <div className="mt-4 w-full max-w-2xl">
@@ -111,14 +179,12 @@ export default function SemSketch() {
     }, []);
 
     return (
-        <div className="px-3 text-md">
-            <p className="fade-in-on-scroll mt-20 text-center text-2xl">
-                SemSketch
-            </p>
+        <div className="text-md px-3">
+            <p className="fade-in-on-scroll mt-20 text-center text-2xl">SemSketch</p>
             <p className="fade-in-on-scroll mt-10">
                 In alloys, microstructural features can indicate material properties. For example:
             </p>
-            <ul className="fade-in-on-scroll list-disc space-y-2 pl-8 mt-2">
+            <ul className="fade-in-on-scroll mt-2 list-disc space-y-2 pl-8">
                 <li className="fade-in-on-scroll">
                     Grain sizes: Yield strength rises as grain size falls (Hall–Petch relation).
                 </li>
@@ -138,7 +204,7 @@ export default function SemSketch() {
                 pioneered by Trainable Weka Segmentation.
             </p>
             <p className="fade-in-on-scroll mt-10">The main idea is to:</p>
-            <ol className="fade-in-on-scroll list-decimal space-y-2 pl-8 mt-2">
+            <ol className="fade-in-on-scroll mt-2 list-decimal space-y-2 pl-8">
                 <li className="fade-in-on-scroll">
                     Create an embedding for each pixel, which describes the pixel’s appearance (is
                     it part of a dendrite? Or a particle?)
@@ -151,9 +217,7 @@ export default function SemSketch() {
                 </li>
             </ol>
 
-            <p className="fade-in-on-scroll mt-10 text-2xl">
-                How do we train the classifier?
-            </p>
+            <p className="fade-in-on-scroll mt-10 text-2xl">How do we train the classifier?</p>
             <p className="fade-in-on-scroll mt-6">
                 Our classifier learns how to map a pixel’s embedding to the class of the stroke. So
                 if the user annotated 300 pixels as class A, and 100 pixels as class B, then our
@@ -163,7 +227,7 @@ export default function SemSketch() {
             <p className="fade-in-on-scroll mt-10">
                 Looking to improve this workflow, there are three things we can change:
             </p>
-            <ol className="fade-in-on-scroll list-decimal space-y-2 pl-8 mt-2">
+            <ol className="fade-in-on-scroll mt-2 list-decimal space-y-2 pl-8">
                 <li className="fade-in-on-scroll">The input image</li>
                 <li className="fade-in-on-scroll">The image embedder</li>
                 <li className="fade-in-on-scroll">The classifier</li>
@@ -219,7 +283,7 @@ export default function SemSketch() {
                 same class have similar visual characteristics (e.g., black pores, fuzzy textures,
                 large dark lines). So SemSketch:
             </p>
-            <ol className="fade-in-on-scroll list-decimal space-y-2 pl-8 mt-2">
+            <ol className="fade-in-on-scroll mt-2 list-decimal space-y-2 pl-8">
                 <li className="fade-in-on-scroll">
                     Asks GPT6 Astra to create textual descriptions of the regions that the red/green
                     strokes cover (e.g., “Compact bounded silhouettes”, “Smooth lower gray field”).
@@ -230,20 +294,20 @@ export default function SemSketch() {
                 </li>
             </ol>
             <p className="fade-in-on-scroll mt-6">
-                As a result, our generated embedding is much more relevant and useful for the model -
-                just like a cross-encoder.
+                As a result, our generated embedding is much more relevant and useful for the model
+                - just like a cross-encoder.
             </p>
 
-            <h3 className="fade-in-on-scroll mt-10 text-2xl">
-                Results
-            </h3>
+            <h3 className="fade-in-on-scroll mt-10 text-2xl">Results</h3>
             <p className="fade-in-on-scroll mt-10">
                 Across the{` `}
                 <ExternalLink href="https://github.com/halleewong/ScribblePrompt/tree/182c44975f77749b559974ce8db558c8bde57788/MedScribble">
                     MedScribble
                 </ExternalLink>
                 ,{` `}
-                <ExternalLink href="https://github.com/ari-dasci/OD-MetalDAM">MetalDAM</ExternalLink>
+                <ExternalLink href="https://github.com/ari-dasci/OD-MetalDAM">
+                    MetalDAM
+                </ExternalLink>
                 , NASA{` `}
                 <ExternalLink href="https://github.com/nasa/pretrained-microscopy-models">
                     Ni Superalloys and Environmental Barrier Coatings
@@ -260,8 +324,8 @@ export default function SemSketch() {
             <p className="fade-in-on-scroll mt-6">
                 Each eval dataset is a manually annotated whole-mask image. Using an approach
                 inspired by{` `}
-                <ExternalLink href="https://arxiv.org/pdf/2303.11320">ScribbleSeg</ExternalLink>,
-                we draw synthetic scribbles in each class covering up to x% of that class. As with
+                <ExternalLink href="https://arxiv.org/pdf/2303.11320">ScribbleSeg</ExternalLink>, we
+                draw synthetic scribbles in each class covering up to x% of that class. As with
                 human scribbles, earlier scribbles are broader, whereas later scribbles are finer
                 and aim to sharpen the boundaries between classes. Below is a comparison of our
                 scribble algorithm with a naive random scribble routine.
@@ -282,7 +346,7 @@ export default function SemSketch() {
             <p className="fade-in-on-scroll mt-10 text-xl font-bold">
                 End-to-end Manual Benchmarking
             </p>
-            <MediaPlaceholder label="End-to-end results" />
+            <EndToEndResultsTable />
 
             <p className="fade-in-on-scroll mt-10">
                 Most of SemSketch’s success is due to the evaluation pipeline, and even the software
@@ -303,11 +367,9 @@ export default function SemSketch() {
             <p className="fade-in-on-scroll mt-10">Aside from that, it’s cool to see how</p>
             <p className="fade-in-on-scroll mt-10">- Curtis</p>
 
-            <h3 className="fade-in-on-scroll mt-20 text-2xl">
-                Appendix
-            </h3>
+            <h3 className="fade-in-on-scroll mt-20 text-2xl">Appendix</h3>
             <p className="fade-in-on-scroll mt-6">The eval set is comprised of:</p>
-            <ul className="fade-in-on-scroll list-disc space-y-2 pl-8 mt-2">
+            <ul className="fade-in-on-scroll mt-2 list-disc space-y-2 pl-8">
                 <li className="fade-in-on-scroll">
                     <ExternalLink href="https://github.com/halleewong/ScribblePrompt/tree/182c44975f77749b559974ce8db558c8bde57788/MedScribble">
                         MedScribble-eval
