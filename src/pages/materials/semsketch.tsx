@@ -1,6 +1,7 @@
 import { initAnimations, NORMAL_ANIMATION_TRIGGER_DECIMAL } from "@/common/animations";
 import React from "react";
-import { CustomSlider } from "@/components/materials/CustomSlider";
+import { FrameSlider } from "@/components/materials/FrameSlider";
+import { ScalingPlot } from "@/components/materials/ScalingPlot";
 
 const linkClassName =
     "underline decoration-sleepover-secondary underline-offset-2 hover:decoration-wavy";
@@ -26,6 +27,7 @@ function MediaPlaceholder({ label }: { label: string }) {
 
 const MAX_SCRIBBLE_PCT = 5;
 const SCRIBBLE_DIR = "/materials/semsketch";
+const AUTOPLAY_INTERVAL_MS = 1200;
 
 // 0% is the original image; 1-5% show scribbles covering that percent of each class
 function scribbleImageSrcs(pct: number) {
@@ -43,11 +45,19 @@ function scribbleImageSrcs(pct: number) {
 
 function ScribblePctSlider() {
     const [pct, setPct] = React.useState(0);
+    const [isUsingSlider, setIsUsingSlider] = React.useState(false);
+
+    // cycle through the percentages unless the user is using the slider
+    React.useEffect(() => {
+        if (isUsingSlider) return;
+        const interval = setInterval(() => {
+            setPct((prev) => (prev + 1) % (MAX_SCRIBBLE_PCT + 1));
+        }, AUTOPLAY_INTERVAL_MS);
+        return () => clearInterval(interval);
+    }, [isUsingSlider]);
+
     const { random, realistic } = scribbleImageSrcs(pct);
-    const marks = Array.from({ length: MAX_SCRIBBLE_PCT + 1 }, (_, i) => ({
-        value: i,
-        label: i === 0 ? "Original" : `${i}%`,
-    }));
+    const allPcts = Array.from({ length: MAX_SCRIBBLE_PCT + 1 }, (_, i) => i);
 
     return (
         <div className="fade-in-on-scroll mt-8 flex flex-col items-center">
@@ -66,19 +76,21 @@ function ScribblePctSlider() {
                 </figure>
             </div>
             <div className="mt-4 w-full max-w-2xl">
-                <CustomSlider
+                <p className="text-center text-sm text-gray-500">
+                    {pct === 0 ? "Original image" : `${pct}% of pixels scribbled per class`}
+                </p>
+                <FrameSlider
+                    isUsingSlider={isUsingSlider}
+                    onIsUsingSliderChange={setIsUsingSlider}
                     value={pct}
                     onChange={setPct}
                     min={0}
                     max={MAX_SCRIBBLE_PCT}
-                    step={1}
-                    marks={marks}
                 />
-                <p className="text-center text-sm text-gray-500">Pixels scribbled per class</p>
             </div>
             {/* preload every percentage so sliding doesn't flicker */}
             <div className="hidden">
-                {marks.map(({ value }) => {
+                {allPcts.map((value) => {
                     const srcs = scribbleImageSrcs(value);
                     return (
                         <React.Fragment key={value}>
@@ -241,12 +253,20 @@ export default function SemSketch() {
             </p>
 
             <p className="fade-in-on-scroll mt-10 text-xl font-bold">
-                How is this eval set up?
+                Synthetic Scribbles Benchmarking
             </p>
-            <MediaPlaceholder label="Ground truth, synthetic scribbles across each round, and the generated mask" />
+            <ScalingPlot />
+
+            <p className="fade-in-on-scroll mt-6">
+                Each eval dataset is a manually annotated whole-mask image. Using an approach
+                inspired by{` `}
+                <ExternalLink href="https://arxiv.org/pdf/2303.11320">ScribbleSeg</ExternalLink>,
+                we draw synthetic scribbles in each class covering up to x% of that class. As with
+                human scribbles, earlier scribbles are broader, whereas later scribbles are finer
+                and aim to sharpen the boundaries between classes. Below is a comparison of our
+                scribble algorithm with a naive random scribble routine.
+            </p>
             <ScribblePctSlider />
-            <p className="fade-in-on-scroll mt-10">Here are the round 5 results:</p>
-            <MediaPlaceholder label="Round 5 results" />
 
             <p className="fade-in-on-scroll mt-10">
                 Unfortunately, these datasets have started to saturate because of ambiguities in the
@@ -259,8 +279,8 @@ export default function SemSketch() {
                 as labels, and check whether the remaining (100-x)% of the scribbles are correctly
                 annotated.
             </p>
-            <p className="fade-in-on-scroll mt-10">
-                On end-to-end testing, we show it’s the best.
+            <p className="fade-in-on-scroll mt-10 text-xl font-bold">
+                End-to-end Manual Benchmarking
             </p>
             <MediaPlaceholder label="End-to-end results" />
 

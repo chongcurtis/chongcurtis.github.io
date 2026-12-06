@@ -1,4 +1,5 @@
 import { useStatefulRef } from "@/common/useStatefulRef";
+import { FrameSlider } from "@/components/materials/FrameSlider";
 import {
     findMiddleOfCoords,
     norm,
@@ -243,27 +244,14 @@ const PolymerVideoViewerCanvas = ({
     return (
         <>
             <div ref={mountRef} style={{ width: "100%", height: "100%" }} />
-            <div className="mt-2 flex flex-row items-center gap-2">
-                <label className="flex items-center gap-1 text-sm">
-                    <input
-                        type="checkbox"
-                        checked={isUseFrameSliderCheckedRef.current}
-                        onChange={(event) =>
-                            (isUseFrameSliderCheckedRef.current = event.currentTarget.checked)
-                        }
-                    />
-                    Use Frame Slider
-                </label>
-                <input
-                    type="range"
-                    disabled={!isUseFrameSliderCheckedRef.current}
-                    className="w-full"
-                    value={sliderValueRef.current}
-                    onChange={(e) => (sliderValueRef.current = Number(e.target.value))}
-                    min={0}
-                    max={100}
-                />
-            </div>
+            <FrameSlider
+                isUsingSlider={isUseFrameSliderCheckedRef.current}
+                onIsUsingSliderChange={(checked) => (isUseFrameSliderCheckedRef.current = checked)}
+                value={sliderValueRef.current}
+                onChange={(value) => (sliderValueRef.current = value)}
+                min={0}
+                max={100}
+            />
         </>
     );
 };
