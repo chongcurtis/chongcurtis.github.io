@@ -1,0 +1,313 @@
+import { initAnimations, NORMAL_ANIMATION_TRIGGER_DECIMAL } from "@/common/animations";
+import React from "react";
+import { CustomSlider } from "@/components/materials/CustomSlider";
+
+const linkClassName =
+    "underline decoration-sleepover-secondary underline-offset-2 hover:decoration-wavy";
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+    return (
+        <a href={href} target="_blank" className={linkClassName}>
+            {children}
+        </a>
+    );
+}
+
+// TODO: replace each placeholder with the real media
+function MediaPlaceholder({ label }: { label: string }) {
+    return (
+        <div className="fade-in-on-scroll mt-8 flex justify-center">
+            <div className="flex h-48 w-full max-w-xl items-center justify-center rounded border-2 border-dashed border-gray-400 text-gray-500">
+                {label}
+            </div>
+        </div>
+    );
+}
+
+const MAX_SCRIBBLE_PCT = 5;
+const SCRIBBLE_DIR = "/materials/semsketch";
+
+// 0% is the original image; 1-5% show scribbles covering that percent of each class
+function scribbleImageSrcs(pct: number) {
+    if (pct === 0) {
+        return {
+            random: `${SCRIBBLE_DIR}/random_pct_scribbles/original.png`,
+            realistic: `${SCRIBBLE_DIR}/realistic_scribbles/original.png`,
+        };
+    }
+    return {
+        random: `${SCRIBBLE_DIR}/random_pct_scribbles/random_${pct}pct_scribbles.png`,
+        realistic: `${SCRIBBLE_DIR}/realistic_scribbles/round${pct - 1}_scribbles.png`,
+    };
+}
+
+function ScribblePctSlider() {
+    const [pct, setPct] = React.useState(0);
+    const { random, realistic } = scribbleImageSrcs(pct);
+    const marks = Array.from({ length: MAX_SCRIBBLE_PCT + 1 }, (_, i) => ({
+        value: i,
+        label: i === 0 ? "Original" : `${i}%`,
+    }));
+
+    return (
+        <div className="fade-in-on-scroll mt-8 flex flex-col items-center">
+            <div className="grid w-full max-w-2xl grid-cols-2 gap-4">
+                <figure className="flex flex-col items-center">
+                    <img src={random} alt={`Random scribbles, ${pct}% per class`} className="w-full rounded" />
+                    <figcaption className="mt-2 text-sm text-gray-500">Random scribbles</figcaption>
+                </figure>
+                <figure className="flex flex-col items-center">
+                    <img
+                        src={realistic}
+                        alt={`Realistic scribbles, ${pct}% per class`}
+                        className="w-full rounded"
+                    />
+                    <figcaption className="mt-2 text-sm text-gray-500">Realistic scribbles</figcaption>
+                </figure>
+            </div>
+            <div className="mt-4 w-full max-w-2xl">
+                <CustomSlider
+                    value={pct}
+                    onChange={setPct}
+                    min={0}
+                    max={MAX_SCRIBBLE_PCT}
+                    step={1}
+                    marks={marks}
+                />
+                <p className="text-center text-sm text-gray-500">Pixels scribbled per class</p>
+            </div>
+            {/* preload every percentage so sliding doesn't flicker */}
+            <div className="hidden">
+                {marks.map(({ value }) => {
+                    const srcs = scribbleImageSrcs(value);
+                    return (
+                        <React.Fragment key={value}>
+                            <img src={srcs.random} alt="" />
+                            <img src={srcs.realistic} alt="" />
+                        </React.Fragment>
+                    );
+                })}
+            </div>
+        </div>
+    );
+}
+
+export default function SemSketch() {
+    const prevAnimation = React.useRef(null);
+    React.useEffect(() => {
+        return initAnimations(NORMAL_ANIMATION_TRIGGER_DECIMAL, prevAnimation);
+    }, []);
+
+    return (
+        <div className="px-3 text-md">
+            <p className="fade-in-on-scroll mt-20 text-center text-2xl">
+                SemSketch
+            </p>
+            <p className="fade-in-on-scroll mt-10">
+                In alloys, microstructural features can indicate material properties. For example:
+            </p>
+            <ul className="fade-in-on-scroll list-disc space-y-2 pl-8 mt-2">
+                <li className="fade-in-on-scroll">
+                    Grain sizes: Yield strength rises as grain size falls (Hall–Petch relation).
+                </li>
+                <li className="fade-in-on-scroll">
+                    Porosity: More or larger pores lower strength, ductility and fatigue life.
+                </li>
+            </ul>
+            <p className="fade-in-on-scroll mt-10">
+                Since we care about microstructure, we want to identify them by segmenting
+                micrographs. Unfortunately, segmenting intricate features by hand is difficult. A
+                single 256x256 patch took me 20 minutes! Ideally, we manually segment a bit, and
+                have computers segment the rest.
+            </p>
+            <MediaPlaceholder label="SemSketch gif" />
+            <p className="fade-in-on-scroll mt-10">
+                This is called interactive segmentation. Most of this work for microscopy was
+                pioneered by Trainable Weka Segmentation.
+            </p>
+            <p className="fade-in-on-scroll mt-10">The main idea is to:</p>
+            <ol className="fade-in-on-scroll list-decimal space-y-2 pl-8 mt-2">
+                <li className="fade-in-on-scroll">
+                    Create an embedding for each pixel, which describes the pixel’s appearance (is
+                    it part of a dendrite? Or a particle?)
+                </li>
+                <li className="fade-in-on-scroll">
+                    Train a classifier to map a pixel’s embedding → its class.
+                </li>
+                <li className="fade-in-on-scroll">
+                    Apply this classifier on all pixels in the image.
+                </li>
+            </ol>
+
+            <p className="fade-in-on-scroll mt-10 text-2xl">
+                How do we train the classifier?
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                Our classifier learns how to map a pixel’s embedding to the class of the stroke. So
+                if the user annotated 300 pixels as class A, and 100 pixels as class B, then our
+                classifier will train on 400 labels.
+            </p>
+            <MediaPlaceholder label="Classifier training image" />
+            <p className="fade-in-on-scroll mt-10">
+                Looking to improve this workflow, there are three things we can change:
+            </p>
+            <ol className="fade-in-on-scroll list-decimal space-y-2 pl-8 mt-2">
+                <li className="fade-in-on-scroll">The input image</li>
+                <li className="fade-in-on-scroll">The image embedder</li>
+                <li className="fade-in-on-scroll">The classifier</li>
+            </ol>
+            <p className="fade-in-on-scroll mt-10">
+                Since we have few labelled datapoints, my testing revealed that the best way to
+                improve this workflow is to improve the embedder. Better embeddings make it easier
+                for the classifier to discern different features.
+            </p>
+            <p className="fade-in-on-scroll mt-10">SemSketch solves this problem in two ways:</p>
+
+            <p className="fade-in-on-scroll mt-10 text-xl font-bold">
+                1. Using an Ensemble of Embedders
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                Existing tools like Vulture and Convpaint only use a single embedder. So why not use
+                more?
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                Since different embedders are trained with different objectives, they prioritize and
+                focus on different aspects of the image. So by concatenating the embeddings from
+                multiple embedders, the downstream classifier has multiple different semantic
+                representations to focus on. SemSketch uses an ensemble of embedders trained in
+                different manners: DINO, SAM, and diffusion model features (DiFT).
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                This idea is not new. The Vulture paper improved performance by adding DINO features
+                on top of classically-derived pixel features.
+            </p>
+
+            <p className="fade-in-on-scroll mt-10 text-xl font-bold">
+                2. Tailoring Embeddings to a User’s Annotations
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                These embedders are good, but there’s a challenge: it’s hard to create a good
+                embedding if you don't know the task you’re creating it for. Since there is{` `}
+                <ExternalLink href="https://arxiv.org/pdf/2508.21038">
+                    a limit to how much information a pre-defined embedding can store
+                </ExternalLink>
+                , cross-encoders (invented by the information retrieval community) circumvent this
+                problem by creating embeddings with the query in mind. As a result, the embeddings
+                are stronger since we know what task they will be used for.
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                This makes sense - it’s unrealistic for a generic embedder (e.g., DINO) to create a
+                world-class embedding for an image that best satisfies all segmentation tasks. For
+                example, the optimal embedding to identify the pores is different from the one for
+                oxidation layers.
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                To enhance the embedding, SemSketch uses OpenAI image generation models to condition
+                the output image on the user’s strokes. The idea is that features of an image in the
+                same class have similar visual characteristics (e.g., black pores, fuzzy textures,
+                large dark lines). So SemSketch:
+            </p>
+            <ol className="fade-in-on-scroll list-decimal space-y-2 pl-8 mt-2">
+                <li className="fade-in-on-scroll">
+                    Asks GPT6 Astra to create textual descriptions of the regions that the red/green
+                    strokes cover (e.g., “Compact bounded silhouettes”, “Smooth lower gray field”).
+                </li>
+                <li className="fade-in-on-scroll">
+                    Asks OpenAI ImageGen to highlight those regions. These highlights indicate how
+                    much each pixel looks like a “Compact bounded silhouette”.
+                </li>
+            </ol>
+            <p className="fade-in-on-scroll mt-6">
+                As a result, our generated embedding is much more relevant and useful for the model -
+                just like a cross-encoder.
+            </p>
+
+            <h3 className="fade-in-on-scroll mt-10 text-2xl">
+                Results
+            </h3>
+            <p className="fade-in-on-scroll mt-10">
+                Across the{` `}
+                <ExternalLink href="https://github.com/halleewong/ScribblePrompt/tree/182c44975f77749b559974ce8db558c8bde57788/MedScribble">
+                    MedScribble
+                </ExternalLink>
+                ,{` `}
+                <ExternalLink href="https://github.com/ari-dasci/OD-MetalDAM">MetalDAM</ExternalLink>
+                , NASA{` `}
+                <ExternalLink href="https://github.com/nasa/pretrained-microscopy-models">
+                    Ni Superalloys and Environmental Barrier Coatings
+                </ExternalLink>
+                {` `}datasets, and CSEM (an internal SEM segmentation dataset), SemSketch
+                outperforms similar tools in the field.
+            </p>
+
+            <p className="fade-in-on-scroll mt-10 text-xl font-bold">
+                How is this eval set up?
+            </p>
+            <MediaPlaceholder label="Ground truth, synthetic scribbles across each round, and the generated mask" />
+            <ScribblePctSlider />
+            <p className="fade-in-on-scroll mt-10">Here are the round 5 results:</p>
+            <MediaPlaceholder label="Round 5 results" />
+
+            <p className="fade-in-on-scroll mt-10">
+                Unfortunately, these datasets have started to saturate because of ambiguities in the
+                final training set. One next step is to introduce harder validation and test sets.
+                The best way to do this economically is using{` `}
+                <ExternalLink href="https://www.polaron.ai/newsroom/trust-in-microstructure-quantification">
+                    this technique
+                </ExternalLink>
+                . The idea is to manually annotate images, provide the model x% of these scribbles
+                as labels, and check whether the remaining (100-x)% of the scribbles are correctly
+                annotated.
+            </p>
+            <p className="fade-in-on-scroll mt-10">
+                On end-to-end testing, we show it’s the best.
+            </p>
+            <MediaPlaceholder label="End-to-end results" />
+
+            <p className="fade-in-on-scroll mt-10">
+                Most of SemSketch’s success is due to the evaluation pipeline, and even the software
+                engineering to make the tool a pleasure to use.
+            </p>
+            <p className="fade-in-on-scroll mt-10">
+                In our internal testing, SemSketch requires fewer strokes and produces much higher
+                quality masks. This fast iteration cycle is needed to train the best image
+                segmentation models in the world - and with these, we can calculate correlations
+                between an alloy’s microstructure and its performance.
+            </p>
+            <p className="fade-in-on-scroll mt-10">
+                A slightly better tool isn’t better just because it's more accurate. It’s better
+                because it reduces your iteration cycle and makes correcting errors in masks much
+                simpler - so you have better masks at the end of the day.
+            </p>
+            {/* TODO: finish this thought */}
+            <p className="fade-in-on-scroll mt-10">Aside from that, it’s cool to see how</p>
+            <p className="fade-in-on-scroll mt-10">- Curtis</p>
+
+            <h3 className="fade-in-on-scroll mt-20 text-2xl">
+                Appendix
+            </h3>
+            <p className="fade-in-on-scroll mt-6">The eval set is comprised of:</p>
+            <ul className="fade-in-on-scroll list-disc space-y-2 pl-8 mt-2">
+                <li className="fade-in-on-scroll">
+                    <ExternalLink href="https://github.com/halleewong/ScribblePrompt/tree/182c44975f77749b559974ce8db558c8bde57788/MedScribble">
+                        MedScribble-eval
+                    </ExternalLink>
+                </li>
+                <li className="fade-in-on-scroll">
+                    <ExternalLink href="https://github.com/bdecost/uhcs-segment">
+                        Ultrahigh carbon steel
+                    </ExternalLink>
+                </li>
+                <li className="fade-in-on-scroll">
+                    <ExternalLink href="https://arxiv.org/abs/2606.19934">Microsteel</ExternalLink>
+                </li>
+                <li className="fade-in-on-scroll">
+                    <ExternalLink href="https://zenodo.org/records/21931379">
+                        High-chromium cast iron SEM dataset
+                    </ExternalLink>
+                </li>
+            </ul>
+            <div className="h-96"></div>
+        </div>
+    );
+}
