@@ -62,6 +62,10 @@ export const NavLinks: NavLink[] = [
                 label: "LitXBench",
                 href: "/materials/litxbench",
             },
+            {
+                label: "SemSketch",
+                href: "/materials/semsketch",
+            },
         ],
     },
     // {
