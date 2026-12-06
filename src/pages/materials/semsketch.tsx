@@ -311,7 +311,9 @@ export default function SemSketch() {
                 </div>
                 <figcaption className="mt-2 max-w-3xl text-center text-sm text-gray-500">
                     Left: the original micrograph. Middle: segmenting the pores (blue). Right:
-                    segmenting the oxide layers (red, green, and blue bands).
+                    segmenting the oxide layers (red, green, and blue bands). Each task has a
+                    different optimal embedding: pores need features for small dark blobs, while
+                    oxide layers need features for large-scale bands.
                 </figcaption>
             </figure>
             <p className="fade-in-on-scroll mt-6">
@@ -397,8 +399,9 @@ export default function SemSketch() {
             </p>
             <p className="fade-in-on-scroll mt-10">
                 A slightly better tool isn’t better just because it's more accurate. It’s better
-                because it reduces your iteration cycle and makes correcting errors in masks much
-                simpler - so you have better masks at the end of the day.
+                because it reduces your iteration cycle and makes correcting errors much
+                simpler - so you have better masks at the end of the day. A faster iteration cycle
+                also allows you to create masks for many different kinds of tasks.
             </p>
             <p className="fade-in-on-scroll mt-10">
                 Overall, I make SemSketch because automating characterization is quite important.
