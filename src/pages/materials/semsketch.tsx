@@ -252,8 +252,13 @@ export default function SemSketch() {
                 1. Using an Ensemble of Embedders
             </p>
             <p className="fade-in-on-scroll mt-6">
-                Existing tools like Vulture and Convpaint only use a single embedder. So why not use
-                more?
+                Existing tools like{" "}
+                <ExternalLink href="https://github.com/tldr-group/vulture">Vulture</ExternalLink>{" "}
+                and{" "}
+                <ExternalLink href="https://github.com/guiwitz/napari-convpaint">
+                    Convpaint
+                </ExternalLink>{" "}
+                only use a single embedder. So why not use more?
             </p>
             <p className="fade-in-on-scroll mt-6">
                 Since different embedders are trained with different objectives, they prioritize and
@@ -378,7 +383,7 @@ export default function SemSketch() {
                 <ExternalLink href="https://www.polaron.ai/newsroom/trust-in-microstructure-quantification">
                     this technique
                 </ExternalLink>
-                . The idea is to manually annotate images, provide the model x% of these scribbles
+                {` `}by Polaron AI. The idea is to manually annotate images, provide the model x% of these scribbles
                 as labels, and check whether the remaining (100-x)% of the scribbles are correctly
                 annotated.
             </p>
@@ -388,8 +393,8 @@ export default function SemSketch() {
             <EndToEndResultsTable />
 
             <p className="fade-in-on-scroll mt-10">
-                Most of SemSketch’s success is due to the evaluation pipeline, and even the software
-                engineering to make the tool a pleasure to use.
+                Most of SemSketch’s success comes from its evaluation pipeline and the engineering
+                that makes it pleasant to use.
             </p>
             <p className="fade-in-on-scroll mt-10">
                 In our internal testing, SemSketch requires fewer strokes and produces much higher

@@ -5,7 +5,7 @@
         "redirects": [
             {
                 "source": "/semsketch",
-                "destination": "/semsketch.pdf",
+                "destination": "/materials/semsketch",
                 "type": 302
             }
         ],
