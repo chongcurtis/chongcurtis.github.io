@@ -14,6 +14,129 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
     );
 }
 
+// authors without a linkedin profile are shown as plain text
+const AUTHORS: { name: string; linkedin?: string }[] = [
+    { name: "Curtis Chong", linkedin: "https://www.linkedin.com/in/chongcurtis" },
+    { name: "Hasan Amin", linkedin: "https://www.linkedin.com/in/hnaa" },
+    { name: "Keithen Orson" },
+    { name: "Nihal Dhamani" },
+    { name: "Charlie Meisel", linkedin: "https://www.linkedin.com/in/charlie-meisel" },
+    { name: "Yuval Krimer", linkedin: "https://www.linkedin.com/in/yuval-krimer" },
+    {
+        name: "Michael Pavel",
+        linkedin: "https://www.linkedin.com/in/michael-pavel-381565104",
+    },
+    { name: "Delia McGrath", linkedin: "https://www.linkedin.com/in/deliamcgrath" },
+];
+
+// listed in order of first appearance so the [n] numbers read top to bottom
+const REFERENCES = [
+    {
+        id: "weka",
+        text: "Arganda-Carreras, I., Kaynig, V., Rueden, C., Eliceiri, K. W., Schindelin, J., Cardona, A., & Seung, H. S. (2017). Trainable Weka Segmentation: a machine learning tool for microscopy pixel classification. Bioinformatics, 33(15), 2424–2426.",
+        href: "https://doi.org/10.1093/bioinformatics/btx180",
+    },
+    {
+        id: "vulture",
+        text: "Docherty, R., Vamvakeros, A., & Cooper, S. J. (2025). Maybe you don't need a U-Net: convolutional feature upsampling for materials micrograph segmentation. arXiv:2508.21529.",
+        href: "https://arxiv.org/abs/2508.21529",
+    },
+    {
+        id: "convpaint",
+        text: "Hinderling, L., Schwob, R., Witz, G., Stojiljković, A., Dobrzyński, M., Vladymyrov, M., Frei, J., Grädel, B., Frismantiene, A., & Pertz, O. (2026). Convpaint—Interactive pixel classification using pretrained neural networks. Cell Reports Methods, 6(3), 101335.",
+        href: "https://doi.org/10.1016/j.crmeth.2026.101335",
+    },
+    {
+        id: "dinov3",
+        text: "Siméoni, O., Vo, H. V., Seitzer, M., et al. (2025). DINOv3. arXiv:2508.10104.",
+        href: "https://arxiv.org/abs/2508.10104",
+    },
+    {
+        id: "sam3",
+        text: "Carion, N., Gustafson, L., Hu, Y.-T., et al. (2025). SAM 3: Segment Anything with Concepts. arXiv:2511.16719.",
+        href: "https://arxiv.org/abs/2511.16719",
+    },
+    {
+        id: "dift",
+        text: "Tang, L., Jia, M., Wang, Q., Phoo, C. P., & Hariharan, B. (2023). Emergent Correspondence from Image Diffusion. NeurIPS 2023.",
+        href: "https://arxiv.org/abs/2306.03881",
+    },
+    {
+        id: "embedding-limits",
+        text: "Weller, O., Boratko, M., Naim, I., & Lee, J. (2026). On the Theoretical Limitations of Embedding-Based Retrieval. ICLR 2026.",
+        href: "https://arxiv.org/abs/2508.21038",
+    },
+    {
+        id: "cross-encoder",
+        text: "Nogueira, R., & Cho, K. (2019). Passage Re-ranking with BERT. arXiv:1901.04085.",
+        href: "https://arxiv.org/abs/1901.04085",
+    },
+    {
+        id: "scribbleprompt",
+        text: "Wong, H. E., Rakic, M., Guttag, J., & Dalca, A. V. (2024). ScribblePrompt: Fast and Flexible Interactive Segmentation for Any Biomedical Image. ECCV 2024.",
+        href: "https://arxiv.org/abs/2312.07381",
+    },
+    {
+        id: "metaldam",
+        text: "Luengo, J., Moreno, R., Sevillano, I., Charte, D., Peláez-Vegas, A., Fernández-Moreno, M., Mesejo, P., & Herrera, F. (2022). A tutorial on the segmentation of metallographic images: Taxonomy, new MetalDAM dataset, deep learning-based ensemble model, experimental analysis and challenges. Information Fusion, 78, 232–253.",
+        href: "https://doi.org/10.1016/j.inffus.2021.09.018",
+    },
+    {
+        id: "nasa",
+        text: "Stuckner, J., Harder, B., & Smith, T. M. (2022). Microstructure segmentation with deep learning encoders pre-trained on a large microscopy dataset. npj Computational Materials, 8, 200.",
+        href: "https://doi.org/10.1038/s41524-022-00878-5",
+    },
+    {
+        id: "scribbleseg",
+        text: "Chen, X., Cheung, Y. S. J., Lim, S.-N., & Zhao, H. (2023). ScribbleSeg: Scribble-based Interactive Image Segmentation. arXiv:2303.11320.",
+        href: "https://arxiv.org/abs/2303.11320",
+    },
+    {
+        id: "polaron",
+        text: "Polaron. (2026, August 12). Trust in Microstructure Quantification.",
+        href: "https://www.polaron.ai/newsroom/trust-in-microstructure-quantification",
+    },
+    {
+        id: "uhcs",
+        text: "DeCost, B. L., Lei, B., Francis, T., & Holm, E. A. (2019). High throughput quantitative metallography for complex microstructures using deep learning: A case study in ultrahigh carbon steel. Microscopy and Microanalysis, 25(1), 21–29.",
+        href: "https://doi.org/10.1017/S1431927618015635",
+    },
+    {
+        id: "microsteel",
+        text: "Fernandez-Moreno, M., Guerrero, M., Rementeria, R., Mesejo, P., & Moreno, R. (2026). Speeding up the annotation process in semantic segmentation industrial applications. arXiv:2606.19934.",
+        href: "https://arxiv.org/abs/2606.19934",
+    },
+    {
+        id: "hicr-cast-iron",
+        text: "Bachmann, B.-I., Stiefel, M., Müller, M., & Mücklich, F. T. (2026). A Systematically Designed Open-Access SEM Dataset and Robustness Benchmark for Machine Learning-Based Microstructure Segmentation: A High-Chromium Cast Iron Case Study [Dataset]. Zenodo.",
+        href: "https://doi.org/10.5281/zenodo.21931379",
+    },
+];
+
+function Cite({ id }: { id: string }) {
+    const n = REFERENCES.findIndex((ref) => ref.id === id) + 1;
+    return (
+        <sup>
+            <a href={`#ref-${id}`} className="text-sleepover-secondary hover:underline">
+                [{n}]
+            </a>
+        </sup>
+    );
+}
+
+function References() {
+    return (
+        <ol className="fade-in-on-scroll mt-6 list-decimal space-y-2 pl-8 text-sm">
+            {REFERENCES.map(({ id, text, href }) => (
+                <li key={id} id={`ref-${id}`} className="scroll-mt-20">
+                    {text}{" "}
+                    <ExternalLink href={href}>{href.replace(/^https:\/\//, "")}</ExternalLink>
+                </li>
+            ))}
+        </ol>
+    );
+}
+
 const END_TO_END_METRICS = ["mIoU ↑", "Dice ↑", "Boundary IoU ↑", "Island ratio ↓"];
 const END_TO_END_RESULTS = [
     {
@@ -175,8 +298,12 @@ export default function SemSketch() {
                 Semantic Priors for Interactive Micrograph Segmentation
             </p>
             <p className="fade-in-on-scroll mt-4 text-center text-sm text-gray-500">
-                Curtis Chong, Hasan Amin, Keithen Orson, Nihal Dhamani, Charlie Meisel, Yuval
-                Krimer, Michael Pavel, Delia McGrath
+                {AUTHORS.map(({ name, linkedin }, i) => (
+                    <React.Fragment key={name}>
+                        {i > 0 && ", "}
+                        {linkedin ? <ExternalLink href={linkedin}>{name}</ExternalLink> : name}
+                    </React.Fragment>
+                ))}
             </p>
             <p className="fade-in-on-scroll mt-10">
                 In alloys, microstructural features can indicate material properties. For example:
@@ -204,7 +331,11 @@ export default function SemSketch() {
             </div>
             <p className="fade-in-on-scroll mt-10">
                 This is called interactive segmentation. Most of this work for microscopy was
-                pioneered by Trainable Weka Segmentation.
+                pioneered by{" "}
+                <ExternalLink href="https://imagej.net/plugins/tws/">
+                    Trainable Weka Segmentation
+                </ExternalLink>
+                <Cite id="weka" />.
             </p>
             <p className="fade-in-on-scroll mt-10">The main idea is to:</p>
             <ol className="fade-in-on-scroll mt-2 list-decimal space-y-2 pl-8">
@@ -253,11 +384,13 @@ export default function SemSketch() {
             </p>
             <p className="fade-in-on-scroll mt-6">
                 Existing tools like{" "}
-                <ExternalLink href="https://github.com/tldr-group/vulture">Vulture</ExternalLink>{" "}
+                <ExternalLink href="https://github.com/tldr-group/vulture">Vulture</ExternalLink>
+                <Cite id="vulture" />{" "}
                 and{" "}
                 <ExternalLink href="https://github.com/guiwitz/napari-convpaint">
                     Convpaint
-                </ExternalLink>{" "}
+                </ExternalLink>
+                <Cite id="convpaint" />{" "}
                 only use a single embedder. So why not use more?
             </p>
             <p className="fade-in-on-scroll mt-6">
@@ -266,12 +399,15 @@ export default function SemSketch() {
                 multiple embedders, the downstream classifier has multiple different semantic
                 representations to focus on. SemSketch uses an ensemble of embedders trained in
                 different manners: <ExternalLink href="https://arxiv.org/abs/2508.10104">DINO</ExternalLink>
-                , <ExternalLink href="https://arxiv.org/abs/2511.16719">SAM</ExternalLink>, and
+                <Cite id="dinov3" />,{" "}
+                <ExternalLink href="https://arxiv.org/abs/2511.16719">SAM</ExternalLink>
+                <Cite id="sam3" />, and
                 diffusion model features (
-                <ExternalLink href="https://arxiv.org/abs/2306.03881">DiFT</ExternalLink>).
+                <ExternalLink href="https://arxiv.org/abs/2306.03881">DiFT</ExternalLink>
+                <Cite id="dift" />).
             </p>
             <p className="fade-in-on-scroll mt-6">
-                This idea is not new. The Vulture paper improved performance by concatenating DINO features
+                This idea is not new. The Vulture paper<Cite id="vulture" /> improved performance by concatenating DINO features
                 with classically-derived pixel features.
             </p>
 
@@ -284,8 +420,9 @@ export default function SemSketch() {
                 <ExternalLink href="https://arxiv.org/pdf/2508.21038">
                     a limit to how much information a pre-defined embedding can store
                 </ExternalLink>
-                ,{" "}
-                <ExternalLink href="https://arxiv.org/abs/1901.04085">cross-encoders</ExternalLink>{" "}
+                <Cite id="embedding-limits" />,{" "}
+                <ExternalLink href="https://arxiv.org/abs/1901.04085">cross-encoders</ExternalLink>
+                <Cite id="cross-encoder" />{" "}
                 circumvent this
                 problem by creating embeddings with the query in mind. As a result, the embeddings
                 are stronger since we know what task they will be used for.
@@ -348,14 +485,15 @@ export default function SemSketch() {
                 <ExternalLink href="https://github.com/halleewong/ScribblePrompt/tree/182c44975f77749b559974ce8db558c8bde57788/MedScribble">
                     MedScribble
                 </ExternalLink>
-                ,{` `}
+                <Cite id="scribbleprompt" />,{` `}
                 <ExternalLink href="https://github.com/ari-dasci/OD-MetalDAM">
                     MetalDAM
                 </ExternalLink>
-                , NASA{` `}
+                <Cite id="metaldam" />, NASA{` `}
                 <ExternalLink href="https://github.com/nasa/pretrained-microscopy-models">
                     Ni Superalloys and Environmental Barrier Coatings
                 </ExternalLink>
+                <Cite id="nasa" />
                 {` `}datasets, and CSEM (an internal SEM segmentation dataset), SemSketch
                 outperforms similar tools in the field.
             </p>
@@ -368,7 +506,8 @@ export default function SemSketch() {
             <p className="fade-in-on-scroll mt-6">
                 Each eval dataset is a manually annotated whole-mask image. Using an approach
                 inspired by{` `}
-                <ExternalLink href="https://arxiv.org/pdf/2303.11320">ScribbleSeg</ExternalLink>, we
+                <ExternalLink href="https://arxiv.org/pdf/2303.11320">ScribbleSeg</ExternalLink>
+                <Cite id="scribbleseg" />, we
                 draw synthetic scribbles in each class covering up to x% of that class. As with
                 human scribbles, earlier scribbles are broader, whereas later scribbles are finer
                 and aim to sharpen the boundaries between classes. Below is a comparison of our
@@ -383,6 +522,7 @@ export default function SemSketch() {
                 <ExternalLink href="https://www.polaron.ai/newsroom/trust-in-microstructure-quantification">
                     this technique
                 </ExternalLink>
+                <Cite id="polaron" />
                 {` `}by Polaron AI. The idea is to manually annotate images, provide the model x% of these scribbles
                 as labels, and check whether the remaining (100-x)% of the scribbles are correctly
                 annotated.
@@ -422,21 +562,28 @@ export default function SemSketch() {
                     <ExternalLink href="https://github.com/halleewong/ScribblePrompt/tree/182c44975f77749b559974ce8db558c8bde57788/MedScribble">
                         MedScribble-eval
                     </ExternalLink>
+                    <Cite id="scribbleprompt" />
                 </li>
                 <li className="fade-in-on-scroll">
                     <ExternalLink href="https://github.com/bdecost/uhcs-segment">
                         Ultrahigh carbon steel
                     </ExternalLink>
+                    <Cite id="uhcs" />
                 </li>
                 <li className="fade-in-on-scroll">
                     <ExternalLink href="https://arxiv.org/abs/2606.19934">Microsteel</ExternalLink>
+                    <Cite id="microsteel" />
                 </li>
                 <li className="fade-in-on-scroll">
                     <ExternalLink href="https://zenodo.org/records/21931379">
                         High-chromium cast iron SEM dataset
                     </ExternalLink>
+                    <Cite id="hicr-cast-iron" />
                 </li>
             </ul>
+
+            <h3 className="fade-in-on-scroll mt-20 text-2xl">References</h3>
+            <References />
             <div className="h-96"></div>
         </div>
     );
