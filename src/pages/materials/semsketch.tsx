@@ -14,17 +14,6 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
     );
 }
 
-// TODO: replace each placeholder with the real media
-function MediaPlaceholder({ label }: { label: string }) {
-    return (
-        <div className="fade-in-on-scroll mt-8 flex justify-center">
-            <div className="flex h-48 w-full max-w-xl items-center justify-center rounded border-2 border-dashed border-gray-400 text-gray-500">
-                {label}
-            </div>
-        </div>
-    );
-}
-
 const END_TO_END_METRICS = ["mIoU ↑", "Dice ↑", "Boundary IoU ↑", "Island ratio ↓"];
 const END_TO_END_RESULTS = [
     {
@@ -234,10 +223,16 @@ export default function SemSketch() {
             <p className="fade-in-on-scroll mt-10 text-2xl">How do we train the classifier?</p>
             <p className="fade-in-on-scroll mt-6">
                 Our classifier learns how to map a pixel’s embedding to the class of the stroke. So
-                if the user annotated 300 pixels as class A, and 100 pixels as class B, then our
+                if the user annotated 200 pixels as class A, 100 pixels as class B, and 100 pixels as class C, then our
                 classifier will train on 400 labels.
             </p>
-            <MediaPlaceholder label="Classifier training image" />
+            <div className="fade-in-on-scroll mt-8 flex justify-center">
+                <img
+                    src={`${SCRIBBLE_DIR}/pipeline-b-vertical.svg`}
+                    alt="Classifier training: scribble classes select pixel embeddings used to train the classifier"
+                    className="w-full max-w-md rounded"
+                />
+            </div>
             <p className="fade-in-on-scroll mt-10">
                 Looking to improve this workflow, there are three things we can change:
             </p>
@@ -248,8 +243,8 @@ export default function SemSketch() {
             </ol>
             <p className="fade-in-on-scroll mt-10">
                 Since we have few labelled datapoints, my testing revealed that the best way to
-                improve this workflow is to improve the embedder. Better embeddings make it easier
-                for the classifier to discern different features.
+                improve this workflow is to improve the embedder because better embeddings make
+                it easier for the classifier to discern different features.
             </p>
             <p className="fade-in-on-scroll mt-10">SemSketch solves this problem in two ways:</p>
 
