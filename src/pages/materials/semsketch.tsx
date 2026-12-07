@@ -62,6 +62,11 @@ const REFERENCES = [
         href: "https://arxiv.org/abs/2306.03881",
     },
     {
+        id: "ssd-1b",
+        text: "Gupta, Y., Jaddipal, V. V., Prabhala, H., Paul, S., & von Platen, P. (2024). Progressive Knowledge Distillation Of Stable Diffusion XL Using Layer Level Loss. arXiv:2401.02677.",
+        href: "https://arxiv.org/abs/2401.02677",
+    },
+    {
         id: "embedding-limits",
         text: "Weller, O., Boratko, M., Naim, I., & Lee, J. (2026). On the Theoretical Limitations of Embedding-Based Retrieval. ICLR 2026.",
         href: "https://arxiv.org/abs/2508.21038",
@@ -405,7 +410,9 @@ export default function SemSketch() {
                 <Cite id="sam3" />, and
                 diffusion model features (
                 <ExternalLink href="https://arxiv.org/abs/2306.03881">DiFT</ExternalLink>
-                <Cite id="dift" />).
+                <Cite id="dift" /> extracted from{" "}
+                <ExternalLink href="https://huggingface.co/segmind/SSD-1B">SSD-1B</ExternalLink>
+                <Cite id="ssd-1b" />).
             </p>
             <p className="fade-in-on-scroll mt-6">
                 This idea is not new. The Vulture paper<Cite id="vulture" /> improved performance by concatenating DINO features
