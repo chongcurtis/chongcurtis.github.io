@@ -586,7 +586,7 @@ export default function SemSketch() {
                 also allows you to create masks for many different kinds of tasks.
             </p>
             <p className="fade-in-on-scroll mt-10">
-                Overall, I make SemSketch because automating characterization is quite important.
+                Overall, I made SemSketch because automating characterization is quite important.
                 It gives us more quantifiable metrics from population statistics only visible at
                 automated-lab scale. It’s the future of science!
             </p>
