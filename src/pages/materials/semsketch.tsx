@@ -193,7 +193,8 @@ function EndToEndResultsTable() {
             </table>
             <p className="mt-2 text-sm text-gray-500">
                 Mean ± 95% Student t interval over 23 human annotations, split roughly evenly
-                among 3 annotators. Island ratio is the number of connected components in the
+                among 3 annotators. Boundary IoU uses a boundary distance of 0.4% of the image
+                diagonal, rounded to the nearest pixel, with a minimum of 1 px. Island ratio is the number of connected components in the
                 predicted mask relative to the number in the target mask (closer to 1 is better).
             </p>
         </div>
@@ -331,7 +332,7 @@ export default function SemSketch() {
             </div>
             <p className="fade-in-on-scroll mt-10">
                 This is called interactive segmentation. Most of this work for microscopy was
-                pioneered by{" "}
+                popularized by{" "}
                 <ExternalLink href="https://imagej.net/plugins/tws/">
                     Trainable Weka Segmentation
                 </ExternalLink>
@@ -391,7 +392,7 @@ export default function SemSketch() {
                     Convpaint
                 </ExternalLink>
                 <Cite id="convpaint" />{" "}
-                only use a single embedder. So why not use more?
+                only use a single semantic embedder. So why not use more?
             </p>
             <p className="fade-in-on-scroll mt-6">
                 Since different embedders are trained with different objectives, they prioritize and
@@ -547,7 +548,7 @@ export default function SemSketch() {
             <p className="fade-in-on-scroll mt-10">
                 Unfortunately, these datasets have started to saturate because of ambiguities in the
                 final training set. One next step is to introduce harder validation and test sets.
-                The best way to do this economically is using{` `}
+                I believe the most economical way to do this is using{` `}
                 <ExternalLink href="https://www.polaron.ai/newsroom/trust-in-microstructure-quantification">
                     this technique
                 </ExternalLink>
