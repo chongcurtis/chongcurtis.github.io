@@ -102,6 +102,11 @@ const REFERENCES = [
         href: "https://www.polaron.ai/newsroom/trust-in-microstructure-quantification",
     },
     {
+        id: "boundary-iou",
+        text: "Cheng, B., Girshick, R., Dollár, P., Berg, A. C., & Kirillov, A. (2021). Boundary IoU: Improving Object-Centric Image Segmentation Evaluation. CVPR 2021.",
+        href: "https://arxiv.org/abs/2103.16562",
+    },
+    {
         id: "uhcs",
         text: "DeCost, B. L., Lei, B., Francis, T., & Holm, E. A. (2019). High throughput quantitative metallography for complex microstructures using deep learning: A case study in ultrahigh carbon steel. Microscopy and Microanalysis, 25(1), 21–29.",
         href: "https://doi.org/10.1017/S1431927618015635",
@@ -198,7 +203,7 @@ function EndToEndResultsTable() {
             </table>
             <p className="mt-2 text-sm text-gray-500">
                 Mean ± 95% Student t interval over 23 human annotations, split roughly evenly
-                among 3 annotators. Boundary IoU uses a boundary distance of 0.4% of the image
+                among 3 annotators. Boundary IoU<Cite id="boundary-iou" /> uses a boundary distance of 0.4% of the image
                 diagonal, rounded to the nearest pixel, with a minimum of 1 px. Island ratio is the number of connected components in the
                 predicted mask relative to the number in the target mask (closer to 1 is better).
             </p>
@@ -436,9 +441,9 @@ export default function SemSketch() {
                 are stronger since we know what task they will be used for.
             </p>
             <p className="fade-in-on-scroll mt-6">
-                This makes sense - it’s unrealistic for a generic embedder (e.g., DINO) to create a
-                world-class embedding for an image that best satisfies all segmentation tasks. For
-                example, the optimal embedding to identify the pores is different from the one for
+                This makes sense - it’s unrealistic for a generic embedder (e.g., DINO) to create an
+                embedding that best satisfies all segmentation tasks. For
+                example, the optimal embedding to identify pores is different from the one for
                 oxidation layers.
             </p>
             <figure className="fade-in-on-scroll mt-8 flex flex-col items-center">
@@ -574,6 +579,12 @@ export default function SemSketch() {
                 quality masks. SemSketch isn’t better just because it's more accurate, it's because
                 it reduces the iteration cycle and makes correcting errors much
                 simpler. This results in better masks.
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                Now that we’ve improved the embedder, what if we improve the classifier? What if we
+                change the image itself? Since SemSketch is an annotation tool, the user can tailor
+                the autosegmentation settings for the current image. This is why speed is critical -
+                it lets users “hyperparam search” for better settings.
             </p>
             <p className="fade-in-on-scroll mt-10">
                 Overall, I made SemSketch because automating characterization is quite important.
