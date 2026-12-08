@@ -312,14 +312,14 @@ export default function SemSketch() {
                 ))}
             </p>
             <p className="fade-in-on-scroll mt-10">
-                In alloys, microstructural features can indicate material properties. For example:
+                In alloys, microstructural features affect material properties. For example:
             </p>
             <ul className="fade-in-on-scroll mt-2 list-disc space-y-2 pl-8">
                 <li className="fade-in-on-scroll">
-                    Grain sizes: Yield strength rises as grain size falls (Hall–Petch relation).
+                    Larger grain sizes lower yield strength (Hall–Petch relation)
                 </li>
                 <li className="fade-in-on-scroll">
-                    Porosity: More/larger pores lower strength, ductility and fatigue life.
+                    More/larger pores lower strength, ductility and fatigue life.
                 </li>
             </ul>
             <p className="fade-in-on-scroll mt-10">
@@ -570,23 +570,14 @@ export default function SemSketch() {
             <EndToEndResultsTable />
 
             <p className="fade-in-on-scroll mt-10">
-                Most of SemSketch’s success comes from its evaluation pipeline and the engineering
-                that makes it pleasant to use.
-            </p>
-            <p className="fade-in-on-scroll mt-10">
                 In our internal testing, SemSketch requires fewer strokes and produces much higher
-                quality masks. This fast iteration cycle is needed to train the best image
-                segmentation models in the world - and with these, we can calculate correlations
-                between an alloy’s microstructure and its performance.
-            </p>
-            <p className="fade-in-on-scroll mt-10">
-                A slightly better tool isn’t better just because it's more accurate. It’s better
-                because it reduces your iteration cycle and makes correcting errors much
-                simpler - so you have better masks at the end of the day. A faster iteration cycle
-                also allows you to create masks for many different kinds of tasks.
+                quality masks. SemSketch isn’t better just because it's more accurate, it's because
+                it reduces the iteration cycle and makes correcting errors much
+                simpler. This results in better masks.
             </p>
             <p className="fade-in-on-scroll mt-10">
                 Overall, I made SemSketch because automating characterization is quite important.
+                For example, image models we build with SemSketch can teach us the full distribution of dendrite sizes.
                 It gives us more quantifiable metrics from population statistics only visible at
                 automated-lab scale. It’s the future of science!
             </p>
