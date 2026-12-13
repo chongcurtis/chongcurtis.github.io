@@ -73,22 +73,22 @@ const DATASETS: Dataset[] = [
         name: "Mean",
         scores: {
             topline: {
-                semsketch: [51.7, 62.6, 66.0, 68.6, 70.1],
+                semsketch: [52.0, 62.5, 66.2, 68.9, 70.6],
                 convpaint: [34.2, 41.2, 45.3, 48.4, 50.9],
                 vulture: [40.3, 46.0, 51.1, 55.3, 57.7],
             },
             mIoU: {
-                semsketch: [67.1, 78.1, 80.9, 83.2, 84.3],
+                semsketch: [67.3, 78.0, 81.1, 83.4, 84.6],
                 convpaint: [50.1, 58.9, 63.7, 67.4, 70.3],
                 vulture: [54.6, 62.0, 68.4, 72.7, 75.2],
             },
             boundaryIoU: {
-                semsketch: [36.6, 47.6, 51.5, 55.0, 57.1],
+                semsketch: [36.7, 47.8, 51.8, 55.4, 57.6],
                 convpaint: [21.6, 27.8, 31.7, 34.6, 37.3],
                 vulture: [27.1, 32.6, 37.6, 41.9, 44.5],
             },
             islandScore: {
-                semsketch: [35.6, 44.9, 49.1, 50.4, 51.2],
+                semsketch: [36.9, 43.8, 48.8, 50.8, 52.8],
                 convpaint: [5.2, 6.5, 7.7, 8.5, 8.5],
                 vulture: [22.0, 19.7, 19.2, 21.4, 23.3],
             },
@@ -99,22 +99,22 @@ const DATASETS: Dataset[] = [
         numImages: 28,
         scores: {
             topline: {
-                semsketch: [41.4, 55.4, 60.5, 64.2, 64.8],
+                semsketch: [42.9, 54.8, 59.9, 64.2, 66.1],
                 convpaint: [45.7, 47.6, 50.0, 52.4, 55.1],
                 vulture: [35.8, 39.4, 43.0, 48.0, 52.3],
             },
             mIoU: {
-                semsketch: [61.6, 78.7, 84.3, 86.8, 88.1],
+                semsketch: [62.6, 78.2, 84.2, 87.0, 88.8],
                 convpaint: [66.7, 69.1, 72.9, 76.0, 79.4],
                 vulture: [51.2, 57.3, 63.5, 69.5, 74.4],
             },
             boundaryIoU: {
-                semsketch: [23.1, 33.1, 37.0, 41.2, 42.5],
+                semsketch: [23.8, 33.3, 36.3, 41.3, 43.2],
                 convpaint: [29.6, 29.5, 30.5, 32.0, 34.7],
                 vulture: [19.5, 22.0, 25.9, 28.9, 32.1],
             },
             islandScore: {
-                semsketch: [14.2, 27.9, 36.0, 43.1, 37.6],
+                semsketch: [21.3, 23.6, 33.0, 42.0, 44.3],
                 convpaint: [4.8, 12.9, 13.6, 16.0, 15.1],
                 vulture: [24.5, 19.7, 9.4, 16.5, 22.1],
             },
@@ -125,22 +125,22 @@ const DATASETS: Dataset[] = [
         numImages: 42,
         scores: {
             topline: {
-                semsketch: [72.1, 77.4, 79.5, 80.7, 81.4],
+                semsketch: [72.0, 77.9, 79.9, 80.9, 81.7],
                 convpaint: [36.9, 45.9, 50.0, 53.4, 55.3],
                 vulture: [67.3, 70.4, 72.5, 74.6, 75.4],
             },
             mIoU: {
-                semsketch: [76.2, 81.9, 84.0, 85.2, 85.8],
+                semsketch: [76.2, 82.4, 84.4, 85.4, 86.1],
                 convpaint: [46.1, 55.8, 60.0, 63.7, 65.9],
                 vulture: [74.6, 77.5, 79.5, 81.4, 82.6],
             },
             boundaryIoU: {
-                semsketch: [64.5, 71.4, 74.5, 76.0, 76.9],
+                semsketch: [64.1, 72.0, 74.9, 76.3, 77.3],
                 convpaint: [33.3, 43.8, 48.8, 52.3, 54.3],
                 vulture: [62.9, 68.1, 70.4, 72.6, 73.4],
             },
             islandScore: {
-                semsketch: [82.3, 78.5, 77.4, 77.3, 77.6],
+                semsketch: [82.4, 78.8, 76.9, 77.5, 77.4],
                 convpaint: [5.2, 5.0, 5.1, 6.0, 6.6],
                 vulture: [48.7, 43.9, 46.0, 48.8, 47.5],
             },
@@ -151,22 +151,22 @@ const DATASETS: Dataset[] = [
         numImages: 23,
         scores: {
             topline: {
-                semsketch: [63.3, 74.4, 77.1, 78.4, 79.5],
+                semsketch: [64.1, 74.9, 77.5, 79.0, 79.9],
                 convpaint: [29.7, 39.5, 44.6, 47.1, 49.7],
                 vulture: [31.7, 41.2, 50.0, 55.0, 57.8],
             },
             mIoU: {
-                semsketch: [78.1, 84.1, 85.4, 86.5, 87.1],
+                semsketch: [78.6, 84.7, 85.5, 87.0, 87.5],
                 convpaint: [43.9, 56.4, 62.7, 65.7, 68.6],
                 vulture: [45.4, 57.4, 68.0, 72.6, 75.1],
             },
             boundaryIoU: {
-                semsketch: [49.5, 63.5, 66.6, 68.6, 70.2],
+                semsketch: [50.9, 64.2, 67.0, 69.5, 70.6],
                 convpaint: [19.0, 27.7, 32.6, 35.1, 38.0],
                 vulture: [20.5, 29.7, 38.2, 44.2, 47.5],
             },
             islandScore: {
-                semsketch: [44.1, 69.1, 77.8, 77.3, 78.7],
+                semsketch: [44.9, 68.5, 79.5, 77.3, 79.7],
                 convpaint: [1.5, 2.1, 2.4, 2.0, 2.3],
                 vulture: [7.5, 6.2, 7.5, 9.9, 12.0],
             },
@@ -177,22 +177,22 @@ const DATASETS: Dataset[] = [
         numImages: 24,
         scores: {
             topline: {
-                semsketch: [37.7, 50.4, 54.1, 58.5, 61.6],
+                semsketch: [37.1, 49.6, 54.9, 58.5, 61.7],
                 convpaint: [27.8, 37.2, 41.0, 45.0, 47.9],
                 vulture: [25.7, 32.2, 36.8, 42.5, 44.6],
             },
             mIoU: {
-                semsketch: [55.8, 69.9, 72.3, 75.8, 77.8],
+                semsketch: [55.3, 69.2, 73.1, 75.7, 77.6],
                 convpaint: [44.7, 57.0, 61.3, 65.5, 68.7],
                 vulture: [42.5, 52.2, 57.5, 63.3, 65.1],
             },
             boundaryIoU: {
-                semsketch: [23.6, 36.7, 42.0, 48.5, 52.8],
+                semsketch: [22.8, 35.8, 43.1, 48.4, 53.1],
                 convpaint: [13.6, 21.6, 25.8, 30.5, 33.7],
                 vulture: [11.0, 15.0, 19.7, 26.7, 29.4],
             },
             islandScore: {
-                semsketch: [3.3, 7.2, 11.6, 12.3, 16.1],
+                semsketch: [2.9, 7.2, 11.3, 13.3, 16.4],
                 convpaint: [0.3, 0.5, 0.7, 0.9, 0.9],
                 vulture: [0.9, 1.0, 1.6, 1.9, 2.4],
             },
@@ -203,22 +203,22 @@ const DATASETS: Dataset[] = [
         numImages: 32,
         scores: {
             topline: {
-                semsketch: [44.1, 55.3, 58.4, 61.3, 63.3],
+                semsketch: [44.0, 55.3, 58.7, 61.9, 63.6],
                 convpaint: [31.0, 35.7, 41.0, 44.0, 46.5],
                 vulture: [41.2, 47.1, 53.3, 56.2, 58.6],
             },
             mIoU: {
-                semsketch: [63.6, 75.5, 78.3, 81.6, 82.6],
+                semsketch: [63.8, 75.5, 78.5, 81.9, 82.8],
                 convpaint: [48.9, 56.0, 61.9, 66.0, 69.0],
                 vulture: [59.3, 65.9, 73.4, 76.7, 78.8],
             },
             boundaryIoU: {
-                semsketch: [22.1, 33.4, 37.6, 40.9, 43.5],
+                semsketch: [22.0, 33.6, 37.8, 41.4, 43.9],
                 convpaint: [12.7, 16.4, 20.9, 23.2, 25.6],
                 vulture: [21.7, 28.4, 33.8, 37.0, 39.9],
             },
             islandScore: {
-                semsketch: [34.2, 41.9, 42.7, 42.1, 46.1],
+                semsketch: [32.9, 40.6, 43.2, 43.6, 46.0],
                 convpaint: [14.1, 11.8, 16.7, 17.4, 17.8],
                 vulture: [28.6, 27.8, 31.7, 29.9, 32.3],
             },
@@ -250,7 +250,7 @@ interface AblationGroup {
     ablations: Ablation[];
 }
 
-// rows are named by who gets to see the user's strokes; the first row is the configuration plotted above
+// rows are named by who gets to see the user's strokes; “Astra only” is the configuration plotted above
 const ABLATION_GROUPS: AblationGroup[] = [
     {
         title: "All embedders + ImageGen",
@@ -343,7 +343,7 @@ function AblationsTable({ datasetName, selectedMetricIdx }: AblationsTableProps)
         <div className="mt-4 overflow-x-auto">
             <p>Our ablations explain: what makes the ImageGen embedding work?</p>
             <ul className="mt-2 list-disc space-y-1 pl-8 text-sm">
-                <li>The ImageGen embedding raises the mean topline score from 66.9 to 70.1.</li>
+                <li>The ImageGen embedding raises the mean topline score from 66.9 to 70.6.</li>
                 <li>
                     The strokes matter because they help Astra describe the right textures. Without
                     them, the ImageGen embedding on its own drops from 65.3 to 61.3.
