@@ -608,7 +608,7 @@ export default function SemSketch() {
             </p>
             <ScalingPlot>
                 <p className="mt-4">
-                    Our topline metric encapsulates our values for mask quality.
+                    Our topline metric encapsulates our values for mask quality:
                 </p>
                 <ul className="mt-2 list-disc space-y-2 pl-8">
                     <li>mIoU (weight=0.5): Measures overall agreement with the ground truth.</li>
