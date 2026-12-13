@@ -171,8 +171,11 @@ function EndToEndResultsTable() {
                 <thead>
                     <tr className="border-b-2 border-gray-300">
                         <th className="py-2 pr-4">Tool</th>
-                        {END_TO_END_METRICS.map((metric) => (
-                            <th key={metric} className="whitespace-nowrap py-2 pr-4">
+                        {END_TO_END_METRICS.map((metric, i) => (
+                            <th
+                                key={metric}
+                                className={`whitespace-nowrap py-2 pr-4 ${i === 0 ? "text-sleepover-primary" : ""}`}
+                            >
                                 {metric}
                             </th>
                         ))}
@@ -198,9 +201,8 @@ function EndToEndResultsTable() {
                 </tbody>
             </table>
             <p className="mt-2 text-sm text-gray-500">
-                Mean ± 95% Student t interval over 23 human annotations, split roughly evenly
-                among 3 annotators. Island ratio is the number of connected components in the
-                predicted mask relative to the number in the target mask (closer to 1 is better).
+                Mean ± 95% Student t interval over 23 human annotations of NASA Ni Superalloys
+                images. The images were split evenly among three annotators.
             </p>
         </div>
     );
@@ -502,8 +504,23 @@ export default function SemSketch() {
                 2.1 Why do image generation embeddings work well?
             </p>
             <p className="fade-in-on-scroll mt-6">
-                The primary reason is that ensembling different embedders yields different,
-                beneficial descriptive features. But I think there’s a deeper reason.
+                Our ablations explain what makes the ImageGen embedding work. We show that:
+            </p>
+            <ol className="fade-in-on-scroll mt-2 list-decimal space-y-2 pl-8">
+                <li>
+                    Ensembling helps: the ImageGen highlights add descriptive features that our
+                    other embedders miss.
+                </li>
+                <li>
+                    Tailoring helps: region descriptions written with the user’s strokes in mind
+                    produce better highlights than descriptions written without them.
+                </li>
+                <li>
+                    Passing the strokes to ImageGen as well brings no further benefit.
+                </li>
+            </ol>
+            <p className="fade-in-on-scroll mt-6">
+                The first point is expected. The second one is more interesting.
             </p>
             <p className="fade-in-on-scroll mt-6">
                 It’s hard to create a good
@@ -611,17 +628,21 @@ export default function SemSketch() {
                     Our topline metric encapsulates our values for mask quality:
                 </p>
                 <ul className="mt-2 list-disc space-y-2 pl-8">
-                    <li>mIoU (weight=0.5): Measures overall agreement with the ground truth.</li>
                     <li>
-                        Boundary mIoU
-                        <Cite id="boundary-iou" /> (weight=0.4): Ensures mask boundaries agree.
+                        <span className="font-semibold text-sleepover-primary">mIoU</span><sub>(weight=0.5)</sub>:
+                        Measures overall agreement with the ground truth.
+                    </li>
+                    <li>
+                        <span className="font-semibold text-sleepover-primary">Boundary mIoU</span>
+                        <Cite id="boundary-iou" /><sub>(weight=0.4)</sub>: Ensures mask boundaries agree.
                         <p className="mt-2 text-sm text-gray-500">
                             The boundary distance is 0.4% of the image diagonal, rounded to the
                             nearest pixel, with a minimum of 1 px.
                         </p>
                     </li>
                     <li>
-                        Island (weight=0.1): Penalizes spurious speckles in a mask. The island
+                        <span className="font-semibold text-sleepover-primary">Island</span><sub>(weight=0.1)</sub>:
+                        Penalizes spurious speckles in a mask. The island
                         score is highest when the number of connected components in the predicted
                         mask is close to the number of connected components in the actual mask.
                         <p className="mt-2 text-center font-mono text-sm">
@@ -663,6 +684,11 @@ export default function SemSketch() {
             </p>
             <p className="fade-in-on-scroll mt-10 text-xl font-bold">
                 End-to-end Manual Benchmarking
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                Synthetic scribbles are not reflective of real end-to-end use of the tools, so we
+                also benchmarked how well users could annotate images across three tools:
+                SemSketch, Vulture, and Convpaint.
             </p>
             <EndToEndResultsTable />
 
