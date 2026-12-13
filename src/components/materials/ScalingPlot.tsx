@@ -440,12 +440,14 @@ export const ScalingPlot = ({ children }: { children: React.ReactNode }) => {
 
     return (
         <div className="fade-in-on-scroll mt-8">
+            <p className="mb-1 text-sm text-gray-500">Metric</p>
             <PillTabs
                 names={METRICS.map((m) => m.name)}
                 selectedIdx={metricIdx}
                 onSelect={setMetricIdx}
             />
-            <div className="mt-2">
+            <div className="mt-3">
+                <p className="mb-1 text-sm text-gray-500">Dataset</p>
                 <PillTabs
                     names={DATASETS.map((d) => d.name)}
                     selectedIdx={datasetIdx}
