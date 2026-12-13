@@ -147,24 +147,20 @@ function References() {
     );
 }
 
-const END_TO_END_METRICS = ["mIoU ↑", "Dice ↑", "Boundary IoU ↑", "Island ratio ↓"];
+const END_TO_END_METRICS = ["Topline ↑", "mIoU ↑", "Dice ↑", "Boundary IoU ↑", "Island ratio ↓"];
 const END_TO_END_RESULTS = [
     {
-        tool: "SemSketch + ImgGen 2.5 priors",
+        tool: "SemSketch",
         isBest: true,
-        values: ["0.804 ± 0.027", "0.880 ± 0.019", "0.556 ± 0.052", "1.86 ± 0.83"],
-    },
-    {
-        tool: "SemSketch, no priors",
-        values: ["0.770 ± 0.032", "0.855 ± 0.025", "0.491 ± 0.049", "3.37 ± 1.21"],
+        values: ["0.696 ± 0.043", "0.801 ± 0.028", "0.877 ± 0.021", "0.551 ± 0.051", "1.52 ± 0.51"],
     },
     {
         tool: "Vulture",
-        values: ["0.623 ± 0.042", "0.747 ± 0.036", "0.309 ± 0.043", "14.44 ± 3.47"],
+        values: ["0.444 ± 0.039", "0.623 ± 0.042", "0.747 ± 0.036", "0.309 ± 0.043", "14.44 ± 3.47"],
     },
     {
         tool: "Convpaint",
-        values: ["0.591 ± 0.046", "0.720 ± 0.040", "0.297 ± 0.033", "90.96 ± 26.65"],
+        values: ["0.416 ± 0.036", "0.591 ± 0.046", "0.720 ± 0.040", "0.297 ± 0.033", "90.96 ± 26.65"],
     },
 ];
 
@@ -203,8 +199,7 @@ function EndToEndResultsTable() {
             </table>
             <p className="mt-2 text-sm text-gray-500">
                 Mean ± 95% Student t interval over 23 human annotations, split roughly evenly
-                among 3 annotators. Boundary IoU<Cite id="boundary-iou" /> uses a boundary distance of 0.4% of the image
-                diagonal, rounded to the nearest pixel, with a minimum of 1 px. Island ratio is the number of connected components in the
+                among 3 annotators. Island ratio is the number of connected components in the
                 predicted mask relative to the number in the target mask (closer to 1 is better).
             </p>
         </div>
@@ -304,7 +299,7 @@ export default function SemSketch() {
 
     return (
         <div className="text-md px-3">
-            <p className="fade-in-on-scroll mt-20 text-center text-2xl">SemSketch</p>
+            <p className="fade-in-on-scroll mt-20 text-center text-5xl">SemSketch</p>
             <p className="fade-in-on-scroll mt-2 text-center text-lg">
                 Semantic Priors for Interactive Micrograph Segmentation
             </p>
@@ -362,7 +357,7 @@ export default function SemSketch() {
                 </li>
             </ol>
 
-            <p className="fade-in-on-scroll mt-10 text-2xl">How do we train the classifier?</p>
+            <p className="fade-in-on-scroll mt-20 text-3xl">How do we train the classifier?</p>
             <p className="fade-in-on-scroll mt-6">
                 Our classifier learns how to map a pixel’s embedding to the user annotated label. Only pixels with a user annotation are used for training. So
                 if the user annotated 300 pixels as class A, and 100 pixels as class B, then our
@@ -425,16 +420,99 @@ export default function SemSketch() {
             </p>
 
             <p className="fade-in-on-scroll mt-10 text-xl font-bold">
-                2. Tailoring Embeddings to a User’s Annotations
+                2. Embeddings from Image Generation Models
             </p>
             <p className="fade-in-on-scroll mt-6">
-                These embedders are good, but there’s a challenge: it’s hard to create a good
-                embedding if you don't know the task you’re creating it for. Since there is{` `}
+                We discovered a new method for creating image embeddings by prompting image generation
+                models to generate the same image with distinct regions highlighted. We interpret
+                these highlights as a per-pixel embedding.
+            </p>
+            <p className="fade-in-on-scroll mt-6">The pipeline works as follows:</p>
+            <ol className="fade-in-on-scroll mt-2 list-decimal space-y-2 pl-8">
+                <li className="fade-in-on-scroll">
+                    Ask GPT6 Astra to create textual descriptions (~100 words) of the regions
+                    covered by each class of the user’s strokes.
+                    <details className="mt-2 rounded border border-gray-200 px-4 py-2 text-sm">
+                        <summary className="cursor-pointer select-none text-gray-500 outline-none [-webkit-tap-highlight-color:transparent]">
+                            Example description: “Locally dark cores”
+                        </summary>
+                        <p className="mt-2">
+                            Include strongly dark interior pixels of small features that contrast
+                            clearly with their immediate intermediate-gray surroundings. Allow a
+                            transition through a narrow gray edge. Exclude the broad smooth lower
+                            field and avoid selecting large upper dark pockets solely because they
+                            have similar intensity.
+                        </p>
+                        <p className="mt-2">
+                            Most positive marks sit on very dark cores within the speckled band.
+                            Local contrast captures these examples better than a global darkness
+                            threshold, since the competing class explicitly includes other dark
+                            regions. This cue need not cover the lighter or mottled portions of
+                            every target feature.
+                        </p>
+                    </details>
+                    <details className="mt-2 rounded border border-gray-200 px-4 py-2 text-sm">
+                        <summary className="cursor-pointer select-none text-gray-500 outline-none [-webkit-tap-highlight-color:transparent]">
+                            Example description: “Smooth lower gray field”
+                        </summary>
+                        <p className="mt-2">
+                            Support pixels belonging to the extensive, uninterrupted gray field
+                            that reaches the bottom and lateral image edges below the irregular
+                            band. Maintain support across gradual brightness changes. Exclude dark
+                            islands enclosed by lighter material and narrow internal seams, even
+                            when their intensity resembles this field.
+                        </p>
+                        <p className="mt-2">
+                            Large-scale connectivity separates this class from dark features inside
+                            both annotated upper domains. This cue complements local smoothness and
+                            avoids treating every dark pixel as the lower class.
+                        </p>
+                    </details>
+                </li>
+                <li className="fade-in-on-scroll">
+                    Ask OpenAI ImageGen to highlight those regions. These highlights indicate how
+                    much each pixel looks like a “Locally dark core” or a “Smooth lower gray field”.
+                </li>
+            </ol>
+            <figure className="fade-in-on-scroll mt-8 flex flex-col items-center">
+                <div className="grid w-full max-w-xl grid-cols-2 gap-4">
+                    <img
+                        src={`${SCRIBBLE_DIR}/suitable_embedding/pores_highlight.png`}
+                        alt="Generated highlight of the pores"
+                        className="w-full rounded"
+                    />
+                    <img
+                        src={`${SCRIBBLE_DIR}/suitable_embedding/oxide_layer3.png`}
+                        alt="Generated highlight of an oxide layer"
+                        className="w-full rounded"
+                    />
+                </div>
+                <figcaption className="mt-2 max-w-xl text-center text-sm text-gray-500">
+                    Two highlights generated by OpenAI ImageGen for the same micrograph. Left: the
+                    pores. Right: an oxide layer. Each highlight becomes an extra channel in the
+                    pixel embedding.
+                </figcaption>
+            </figure>
+            <p className="fade-in-on-scroll mt-6">
+                In our evals below, adding this embedder improved our topline metric from 66.9 to
+                70.1 (on a 0 to 100 scale).
+            </p>
+
+            <p className="fade-in-on-scroll mt-10 text-lg font-bold">
+                2.1 Why do image generation embeddings work well?
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                The primary reason is that ensembling different embedders yields different,
+                beneficial descriptive features. But I think there’s a deeper reason.
+            </p>
+            <p className="fade-in-on-scroll mt-6">
+                It’s hard to create a good
+                embedding if you don't know the task you’re creating it for because there is{` `}
                 <ExternalLink href="https://arxiv.org/pdf/2508.21038">
                     a limit to how much information a pre-defined embedding can store
                 </ExternalLink>
-                <Cite id="embedding-limits" />,{" "}
-                <ExternalLink href="https://arxiv.org/abs/1901.04085">cross-encoders</ExternalLink>
+                <Cite id="embedding-limits" />.{" "}
+                <ExternalLink href="https://arxiv.org/abs/1901.04085">Cross-encoders</ExternalLink>
                 <Cite id="cross-encoder" />{" "}
                 circumvent this
                 problem by creating embeddings with the query in mind. As a result, the embeddings
@@ -471,26 +549,6 @@ export default function SemSketch() {
                     oxide layers need features for large-scale bands.
                 </figcaption>
             </figure>
-            <p className="fade-in-on-scroll mt-6">
-                To enhance the embedding, SemSketch uses OpenAI image generation models to condition
-                the output image on the user’s strokes. The idea is that features of an image in the
-                same class have similar visual characteristics (e.g., black pores, fuzzy textures,
-                large dark lines). So SemSketch:
-            </p>
-            <ol className="fade-in-on-scroll mt-2 list-decimal space-y-2 pl-8">
-                <li className="fade-in-on-scroll">
-                    Asks GPT6 Astra to create textual descriptions (~100 words) of the regions that the red/green
-                    strokes cover (e.g., “Locally dark cores”, “Smooth lower gray field”).
-                </li>
-                <li className="fade-in-on-scroll">
-                    Asks OpenAI ImageGen to highlight those regions. These highlights indicate how
-                    much each pixel looks like a “Locally dark core”.
-                </li>
-            </ol>
-            <p className="fade-in-on-scroll mt-6">
-                As a result, our generated embedding is much more relevant and useful for the model
-                - just like a cross-encoder.
-            </p>
             <figure className="fade-in-on-scroll mt-8 flex flex-col items-center">
                 <div className="grid w-full max-w-3xl grid-cols-2 gap-4 md:grid-cols-4">
                     <img
@@ -515,13 +573,18 @@ export default function SemSketch() {
                     />
                 </div>
                 <figcaption className="mt-2 max-w-3xl text-center text-sm text-gray-500">
-                    Highlights generated by OpenAI ImageGen for the micrograph above. Left: the
-                    pores. Right three: each oxide layer, from top to bottom. Each highlight
-                    becomes an extra channel in the pixel embedding.
+                    The highlights generated for each task. Left: the pores. Right three: each
+                    oxide layer, from top to bottom. Since the highlights are generated from the
+                    user’s strokes, the embedding is tailored to the task.
                 </figcaption>
             </figure>
+            <p className="fade-in-on-scroll mt-6">
+                Our ablations show a modest benefit from this tailoring: our topline metric is 70.6
+                when GPT6 Astra sees the user’s strokes, versus 69.4 when it doesn’t. However, these evals are saturating, so harder eval datasets will likely
+                surface this phenomenon more clearly.
+            </p>
 
-            <h3 className="fade-in-on-scroll mt-10 text-2xl">Results</h3>
+            <h3 className="fade-in-on-scroll mt-20 text-3xl">Results</h3>
             <p className="fade-in-on-scroll mt-10">
                 Across the{` `}
                 <ExternalLink href="https://github.com/halleewong/ScribblePrompt/tree/182c44975f77749b559974ce8db558c8bde57788/MedScribble">
@@ -543,8 +606,37 @@ export default function SemSketch() {
             <p className="fade-in-on-scroll mt-10 text-xl font-bold">
                 Synthetic Scribbles Benchmarking
             </p>
-            <ScalingPlot />
+            <ScalingPlot>
+                <p className="mt-4">
+                    Our topline metric encapsulates our values for mask quality.
+                </p>
+                <ul className="mt-2 list-disc space-y-2 pl-8">
+                    <li>mIoU (weight=0.5): Measures overall agreement with the ground truth.</li>
+                    <li>
+                        Boundary mIoU
+                        <Cite id="boundary-iou" /> (weight=0.4): Ensures mask boundaries agree.
+                        <p className="mt-2 text-sm text-gray-500">
+                            The boundary distance is 0.4% of the image diagonal, rounded to the
+                            nearest pixel, with a minimum of 1 px.
+                        </p>
+                    </li>
+                    <li>
+                        Island (weight=0.1): Penalizes spurious speckles in a mask. The island
+                        score is highest when the number of connected components in the predicted
+                        mask is close to the number of connected components in the actual mask.
+                        <p className="mt-2 text-center font-mono text-sm">
+                            island score = min(1, (actual islands + 1) / (predicted islands + 1))
+                        </p>
+                        <p className="mt-2 text-sm text-gray-500">
+                            An island is a connected component smaller than 50 pixels.
+                        </p>
+                    </li>
+                </ul>
+            </ScalingPlot>
 
+            <p className="fade-in-on-scroll mt-10 text-xl font-bold">
+                How the Synthetic Scribbles Are Generated
+            </p>
             <p className="fade-in-on-scroll mt-6">
                 Each eval dataset is a manually annotated whole-mask image. Using an approach
                 inspired by{` `}

@@ -10,7 +10,7 @@ export default function LitXBench() {
 
     return (
         <div className="px-3 text-md">
-            <p className="fade-in-on-scroll mt-20 text-center text-2xl">
+            <p className="fade-in-on-scroll mt-20 text-center text-5xl">
                 LitXBench
             </p>
             <p className="fade-in-on-scroll mt-10">
@@ -42,7 +42,7 @@ export default function LitXBench() {
                 correct than my validation set. I realized that we needed a new kind of benchmark
                 that properly captures the complexity of experimental data.
             </p>
-            <p className="fade-in-on-scroll mt-10 text-2xl">
+            <p className="fade-in-on-scroll mt-20 text-3xl">
                 What is LitXBench?
             </p>
             <p className="fade-in-on-scroll mt-6">
@@ -123,7 +123,7 @@ export default function LitXBench() {
                 values to canonical values.
             </p> */}
 
-            <p className="fade-in-on-scroll mt-10 text-2xl">
+            <p className="fade-in-on-scroll mt-20 text-3xl">
                 LitXBench Represents Extracted Materials as Code
             </p>
             {/* <div className="fade-in-on-scroll mt-8 flex justify-center">
@@ -234,7 +234,7 @@ export default function LitXBench() {
                 were extracted.
             </p> */}
 
-            <h3 className="fade-in-on-scroll mt-10 text-2xl">
+            <h3 className="fade-in-on-scroll mt-20 text-3xl">
                 Results
             </h3>
             <p className="fade-in-on-scroll mt-10">
