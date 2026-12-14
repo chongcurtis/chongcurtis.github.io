@@ -504,25 +504,6 @@ export default function SemSketch() {
                 2.1 Why do image generation embeddings work well?
             </p>
             <p className="fade-in-on-scroll mt-6">
-                Our ablations explain what makes the ImageGen embedding work. We show that:
-            </p>
-            <ol className="fade-in-on-scroll mt-2 list-decimal space-y-2 pl-8">
-                <li>
-                    Ensembling helps: the ImageGen highlights add descriptive features that our
-                    other embedders miss.
-                </li>
-                <li>
-                    Tailoring helps: region descriptions written with the user’s strokes in mind
-                    produce better highlights than descriptions written without them.
-                </li>
-                <li>
-                    Passing the strokes to ImageGen as well brings no further benefit.
-                </li>
-            </ol>
-            <p className="fade-in-on-scroll mt-6">
-                The first point is expected. The second one is more interesting.
-            </p>
-            <p className="fade-in-on-scroll mt-6">
                 It’s hard to create a good
                 embedding if you don't know the task you’re creating it for because there is{` `}
                 <ExternalLink href="https://arxiv.org/pdf/2508.21038">
