@@ -577,9 +577,7 @@ export default function SemSketch() {
                 </figcaption>
             </figure>
             <p className="fade-in-on-scroll mt-6">
-                Our ablations show a modest benefit from this tailoring: our topline metric is 70.6
-                when GPT6 Astra sees the user’s strokes, versus 69.4 when it doesn’t. However, these evals are saturating, so harder eval datasets will likely
-                surface this phenomenon more clearly.
+            Our ablations show a modest benefit from this tailoring: our topline metric is 70.6 when GPT6 Astra sees the user’s strokes, versus 69.4 when it doesn’t. I know this small gap is insufficient to support my claim. I think this mismatch occurs because our evals are saturated (human annotators disagree on what is considered ground truth). Therefore, I believe that harder evals will elucidate this phenomenon.
             </p>
 
             <h3 className="fade-in-on-scroll mt-20 text-3xl">Results</h3>
